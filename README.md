@@ -14,6 +14,8 @@ Embed lyrics directly into your audio files with a simple, consistent interface 
 |**LRCLib**|Simple and reliable LRC provider|
 |**Apple Music**|Supports word-by-word lyrics|
 |**MusixMatch**|Large lyrics database used by most streaming services|
+|**LRC.RED**|Word-synced lyrics with ISRC-based matching|
+|**QQ Music**|Supports word-by-word lyrics|
 - **Batch processing**: Process multiple files efficiently
 - **Support multiple formats**: Support a wide range of audio formats and most used lyric formats including:
 
@@ -44,7 +46,7 @@ A synced lyric fetcher and embedder for music files
 
 ```
 usage: lrxy [-h] [-n | --embed FILE] [-f {ttml,lrc,srt,json}]
-            [-p {lrclib,musixmatch,applemusic}] [--no-overwrite]
+            [-p {lrclib,musixmatch,applemusic,qq,lrcred}] [--no-overwrite]
             [--shell-completion {bash,zsh,fish}]
             [--log-level {error,warning,info,debug}] [-v]
             MUSIC_FILE [MUSIC_FILE ...]
@@ -58,7 +60,7 @@ options:
   --embed FILE          embed existing lyric file into music
   -f {ttml,lrc,srt,json}, --format {ttml,lrc,srt,json}
                         output lyrics format
-  -p {lrclib,musixmatch,applemusic}, --provider {lrclib,musixmatch,applemusic}
+  -p {lrclib,musixmatch,applemusic,qq,lrcred}, --provider {lrclib,musixmatch,applemusic,qq,lrcred}
                         provider to fetch lyrics
   --no-overwrite        do not overwrite existing lyrics
   --shell-completion {bash,zsh,fish}
@@ -106,6 +108,11 @@ lrxy song1.mp3 song2.flac
 Get lyric for songs as a separate ttml file from Apple Music:
 ```sh
 lrxy -p applemusic -n song.opus
+```
+
+Get word-synced lyrics from LRC.RED:
+```sh
+lrxy -p lrcred song.mp3
 ```
 
 Embed a lyric file to a music without any further steps:
@@ -292,7 +299,8 @@ for result in iter_files("Music/*.mp3"):
 - Mutagen (installed automatically as dependency)
 
 ## Acknowledgments
-- [**Paxsenix API**](https://api.paxsenix.org/): For Apple Music and MusixMatch providers
+- [**Paxsenix API**](https://lyrics.paxsenix.org/): For Apple Music and MusixMatch providers
+- [**LRC.RED**](https://lrc.red): For word-synced lyrics
 - [**LRCLib**](https://lrclib.net): For their great lyric platform
 
 ## License

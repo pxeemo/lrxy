@@ -82,6 +82,11 @@ def parse(content: str) -> Data:
         if re.match(METADATA_LINE_PATTERN, lrc_line):
             continue
 
+        # Ignore blank lines before the first lyric line, e.g. the one
+        # separating LRC.RED's metadata header from its timed lyrics.
+        if not lrc_line and timing is None:
+            continue
+
         if lrc_line and not timing:
             timing = guess_timing(lrc_line)
 
